@@ -4,18 +4,21 @@
 #include "main.h"
 #include "tim.h"
 
+
 typedef struct
 {
-	uint32_t count_now;			//ç¼–ç å™¨å½“å‰è®¡æ•°
-	uint32_t count_last;		//ç¼–ç å™¨ä¸Šæ¬¡è®¡æ•°
-	int64_t  count_increment;	//ç¼–ç å™¨ä¸¤å¸§å¢é‡è®¡æ•°,+è¡¨ç¤ºæ­£è½¬
-	int64_t  count_total;		//ç¼–ç å™¨æ€»è®¡æ•°
-    int16_t  count_diff;		//ç¼–ç å™¨ä¸¤å¸§å·®å€¼è®¡æ•°
+	uint16_t count_now;			//±àÂëÆ÷µ±Ç°¼ÆÊı
+	uint16_t count_last;		//±àÂëÆ÷ÉÏ´Î¼ÆÊı
+	int64_t  count_increment;	//±àÂëÆ÷Á½Ö¡ÔöÁ¿¼ÆÊı,+±íÊ¾Õı×ª
+	int32_t  count_total;		//±àÂëÆ÷×Ü¼ÆÊı
+    int16_t  count_diff;		//±àÂëÆ÷Á½Ö¡²îÖµ¼ÆÊı
 
     TIM_HandleTypeDef *htim;
 }Counter_t;
 
-void encoder_tick(Counter_t *counter);
+
+void encoder_update(Counter_t *enc);
+//void encoder_tick(motor_info_t *motor);
 
 extern Counter_t encoder_L;
 extern Counter_t encoder_R;

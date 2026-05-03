@@ -7,9 +7,12 @@
 #include "math_utils.h"
 #include "debug_uart.h"
 #include "Initialize.h"
+#include "OLED.h"
+
 
 
 extern motor_info_t motor_L;
 extern motor_info_t motor_R;
+
 
 #endif

@@ -1,8 +1,8 @@
 #ifndef __motor_h_
 #define __motor_h_
 
-#include "pid.h"
 #include "encoder.h"
+#include "pid.h"
 
 typedef struct{
     pid_t               speed_pid;
@@ -19,9 +19,10 @@ typedef struct{
     float               angel;
 
     TIM_HandleTypeDef     htim;
-}motor_info_t ;
+}motor_info_t;
 
-void motor_speed_set(float L_speed, float R_speed);
+void motor_tick();
+void motor_speed_set(int32_t L_speed, int32_t R_speed);
 
 
 #endif

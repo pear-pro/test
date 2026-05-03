@@ -6,16 +6,15 @@
 
 void Initialize(void)
 {
-  HAL_TIM_PWM_Start(&htim9, TIM_CHANNEL_1);
-  HAL_TIM_PWM_Start(&htim9, TIM_CHANNEL_2);
-  HAL_TIM_Base_Start(&htim6);
+  motor_L.encoder.htim = &htim5;
+  motor_R.encoder.htim = &htim8;
+	
+	HAL_TIM_Encoder_Start(&htim5,TIM_CHANNEL_ALL);
 
-  motor_L.htim = htim9;
-  motor_R.htim = htim9;
-
-  pid_init(&motor_L.speed_pid, 0.5, 0.0, 0.0, 100,100);
-  pid_init(&motor_R.speed_pid, 0.5, 0.0, 0.0, 100,100);
-  pid_init(&motor_L.angel_pid, 0.5, 0.0, 0.0, 100,100);
+  pid_init(&motor_L.speed_pid, 3.0, 0.2, 0.0, 100,100);
+  pid_init(&motor_R.speed_pid, 3.0, 0.2, 0.0, 100,100);
+  pid_init(&motor_L.angel_pid, 0.4, 0, 0, 200,200);
+	motor_L.angel_pid.output_deadband = 20;
   pid_init(&motor_R.angel_pid, 0.5, 0.0, 0.0, 100,100);
 
   

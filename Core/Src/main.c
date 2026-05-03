@@ -19,7 +19,6 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "i2c.h"
-#include "motor.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
@@ -102,10 +101,17 @@ int main(void)
   MX_UART4_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
+  
+  HAL_TIM_PWM_Init(&htim9);
+  HAL_TIM_PWM_Start(&htim9,TIM_CHANNEL_1);
+  HAL_TIM_PWM_Start(&htim9,TIM_CHANNEL_2);
+  HAL_Delay(100);
+  
   Initialize();
-
+  HAL_TIM_Base_Start_IT(&htim6);
+  HAL_Delay(100);
+  motor_L.speed_pid.set=150;
   /* USER CODE END 2 */
-  motor_speed_set(50, 50);
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
