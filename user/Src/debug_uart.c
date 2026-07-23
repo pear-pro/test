@@ -17,7 +17,21 @@ void Vofa_JustFloat(float *_data, uint8_t _num)
     memcpy(tempData, (uint8_t *)&temp_copy, sizeof(temp_copy));
     memcpy(&tempData[_num * 4], &temp_end[0], 4);
 
-    //....在此替换串口发送函数...........
+    //....在�?�替�?串口发送函�?...........
     HAL_UART_Transmit_DMA(&huart3, tempData, (_num + 1) * 4);
     //......................................
+}
+
+int my_printf(UART_HandleTypeDef *huart, const char *format, ...)
+{
+    char buffer[512];
+    int retval;
+    va_list local_argv;
+
+    va_start(local_argv, format);
+    retval = vsnprintf(buffer, sizeof(buffer), format, local_argv);
+    va_end(local_argv);
+
+    HAL_UART_Transmit(huart, (uint8_t *)buffer, retval, HAL_MAX_DELAY);
+    return retval;
 }

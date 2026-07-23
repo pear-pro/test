@@ -8,7 +8,7 @@ void Initialize(void)
 {
   motor_L.encoder.htim = &htim5;
   motor_R.encoder.htim = &htim8;
-	
+	LED_Init(&laster_led);
 	HAL_TIM_Encoder_Start(&htim5,TIM_CHANNEL_ALL);
 
   pid_init(&motor_L.speed_pid, 3.0, 0.2, 0.0, 100,100);

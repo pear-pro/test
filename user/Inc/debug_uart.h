@@ -30,5 +30,5 @@
 #include <stdarg.h>
 
 void Vofa_JustFloat(float *_data, uint8_t _num);
-
+int my_printf(UART_HandleTypeDef *huart, const char *format, ...);
 #endif /* __DEBUG_UART_H */
